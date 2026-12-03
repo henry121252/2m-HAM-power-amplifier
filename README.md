@@ -1,8 +1,8 @@
-# 5W RF amplifier for 2m HAM band
+# RF power amplifier for 2m HAM band
 
 *V1.0 completed October 25th, 2026*
 
-A 5W PA for transmitting on the 2m band, centered around the AFT05MS004NT1.
+A 4W PA for transmitting on the 2m band, centered around the AFT05MS004NT1.
 
 <img src="attachments/IMG_1083.jpg" width="600" alt="Finished amplifier">
 
@@ -14,10 +14,10 @@ A 5W PA for transmitting on the 2m band, centered around the AFT05MS004NT1.
 * **Amplifier class:** AB
 * **Quiescent bias:** 100mA
 * **Input VSWR:** ~1.1 @ 146MHz
-* **Input drive power:** ~15mW (+11.7 dBm)
-* **Max power out:** ~5W (+37dBm) @ 146MHz
-* **Power gain:** ~25dB @ 146MHz
-* **Drain efficiency:** unmeasured
+* **Input drive power:** ~35mW (+15.4 dBm)
+* **Max power out:** ~4W (+35.4dBm) @ 146MHz (at 4.5dB compression)
+* **Small signal gain:** ~25dB @ 146MHz
+* **Drain efficiency:** 55% @ 3W out 146MHz
 * **PCB:** 2-Layer custom PCB with embedded copper coin manufactured at home
 * **Power supply:** LMR51420XDDCR buck converter w/ shielded inductor supplies 7.5V to the LDMOS drain with any Vin from +7.5V to +25V
 
@@ -48,3 +48,15 @@ A 5W PA for transmitting on the 2m band, centered around the AFT05MS004NT1.
 * **Thermal compensation:** As the device claims to dissipate 2.5W at maximum output, I decided temperature compensation was necessary for the quiescent bias of the amplifier. As the temperature of the LDMOS goes up, its gate threshold voltage goes down. In the event that the transistor were to heat up, it would draw even more power and heat up more, thermal runaway. The AFT05MS004NT1's gate threshold voltage drops at approximately 2.2mV/°C. To achieve thermal compensation I summed my adjustable DC bias with the voltage drop of a BAS16W diode located on the same thermal interface as the LDMOS. The BAS16W diode drop decreases at about 1.9mV/°C, so the summing amplifier has 1.245x gain to bring that just above the negative temperature coefficient of the LDMOS gate.
   
 * **Switching converter on an RF board:** Any RF amplifier needs a very solid, noise free power supply. Achieving this with a switching converter requires very careful layout and part selection to avoid interference with the RF components. Switching loops were made as small as possible and decoupling capacitors placed very tightly with good ground plane continuity. A shielded inductor was used to minimize radiated emissions from the converter. To minimize any remaining ripple on the supply, the +7.5V goes through a pi low pass filter, achieving ~40dB reduction in the fundamental switching frequency.
+
+## Power measurement
+
+* Determining output power on an RF amplifier requires a precisely calibrated meter at the desired frequency. Initially, a Siglent SDS1202XE was used to find the VPP of the amplifier's output into a 50 ohm dummy load with 16mW in. The oscilloscope showed 45VPP, corresponding to 5W out. I knew this could not be right since my amplifier was only consuming 5.6W, and the maximum possible efficiency of a saturated class AB amplifier is 78.5%. Knowing the oscilloscope measurement was off, I set out to create a much more accurate RF power meter.
+
+* The resulting design is a diode detector, containing two series BAS70 for up to -140V reverse bias. The rectified voltage is filtered by two 1nF capacitors, and divided by a 10M | 910k voltage divider, corresponding to +3V3 at the divided voltage for ~16W input. This goes into an MCP6007 buffer to lower the output impedance, making measurement more stable. The divider is necessary because this voltage goes into a CH32V203F8P6 GPIO for ADC, and it can only handle up to +3V3. The CH32 then displays all relevant parameters, voltage at the GPIO, calculated Vpk, absolute calculated power, and logarithmic power.
+
+* Since the detector works based off peak voltage, a DC source can be used to calibrate the meter. Small tweaks were made to the calculation until the stated power matched the calibration input across the entire dynamic range of -10dBm to +42dBm.
+
+* Because the filter capacitors discharged by the 10.9M to ground, the diodes current stays in the microamp range at high power and drops into the nanoamp range at low power. Because a diode's current-voltage relationship is exponential, lowering the operating current reduces the forward drop by roughly 60mV per decade per diode. Even when the RF peak drops below 0.82V (2 * 0.41V (2x BAS70 1mA forward voltage)), the I-V characteristics still allow more current to flow on positive half cycles than negative ones, allowing the device to measure very low power.
+
+* Measurements of the power amplifier after meter calibration reveal roughly 3W out with 16mW in, corresponding to 2.3dB compression. With 3W out and 5.6W in, the efficiency of the amplifier is approximately 55%.
