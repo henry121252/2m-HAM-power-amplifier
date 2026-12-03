@@ -66,7 +66,7 @@ A 4W PA for transmitting on the 2m band, centered around the AFT05MS004NT1.
 
 * Because the filter capacitors discharged by the 10.91MΩ to ground, the diodes current stays in the microamp range at high power and drops into the nanoamp range at low power. Because a diode's current-voltage relationship is exponential, lowering the operating current reduces the forward drop by roughly 60mV per decade per diode. Even when the RF peak drops below 0.82V (2 * 0.41V (2x BAS70 1mA forward voltage)), the I-V characteristics still allow more current to flow on positive half cycles than negative ones, allowing the device to measure very low power.
 
-* Measurements of the power amplifier after meter calibration reveal roughly 3W out with 16mW in, corresponding to 2.3dB compression. With 3W out and 5.6W in, the efficiency of the amplifier is approximately 55%.
+* Measurements of the power amplifier after meter calibration reveal 3W out with 16mW in, corresponding to 2.3dB compression. With 3W out and 5.6W in, the efficiency of the amplifier is approximately 55%.
 
 <p>
   <img src="attachments/IMG_1209.jpeg" width="400" alt="Amplifier power measurement">
