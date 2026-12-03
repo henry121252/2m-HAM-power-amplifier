@@ -56,7 +56,7 @@ A 4W PA for transmitting on the 2m band, centered around the AFT05MS004NT1.
 * The resulting design is a diode detector using an external 50Ω dummy load. It contains two series BAS70 for up to -140V reverse bias. The rectified voltage is filtered by two 1nF capacitors, and divided by a 10MΩ | 910kΩ voltage divider, corresponding to +3V3 at the divided voltage for ~16W input. This goes into an MCP6007 buffer to lower the output impedance, making measurement more stable. The divider is necessary because this voltage goes into a CH32V203F8P6 GPIO for ADC, and it can only handle up to +3V3. The CH32 then displays all relevant parameters, voltage at the GPIO, calculated Vpk, absolute calculated power, and logarithmic power.
 
 <p>
-  <img src="attachments/Screenshot 2026-12-03 134306.png" width="400" alt="Power meter schematic">
+  <img src="attachments/Screenshot 2026-12-03 134306.png" width="600" alt="Power meter schematic">
   <img src="attachments/Screenshot 2026-12-03 134331.png" width="400" alt="Power meter layout">
 </p>
 
