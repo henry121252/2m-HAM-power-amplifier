@@ -15,7 +15,7 @@ A 4W PA for transmitting on the 2m band, centered around the AFT05MS004NT1.
 * **Quiescent bias:** 100mA
 * **Input VSWR:** ~1.1 @ 146MHz
 * **Input drive power:** ~35mW (+15.4 dBm)
-* **Max power out:** ~4W (+35.4dBm) @ 146MHz (at 4.5dB compression)
+* **Max power out:** ~4W (+35.4dBm) @ 146MHz with 35mW in (4.5dB compression) 
 * **Small signal gain:** ~25dB @ 146MHz
 * **Drain efficiency:** 55% @ 3W out 146MHz
 * **PCB:** 2-Layer custom PCB with embedded copper coin manufactured at home
